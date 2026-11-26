@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tu semáforo de partida · Teleformación en la docencia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F8F7;--surface:#FFFFFF;--ink:#16302E;--muted:#4A6361;--line:#C6D5D2;--accent:#0E6B66;
+  --g:#1F7A4D;--gbg:#DCF1E4;--y:#E7B100;--ybg:#FBF0C7;--r:#B33A32;--rbg:#F8DAD7;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1B1A;--surface:#152928;--ink:#E7F1EF;--muted:#A9C0BD;--line:#2D4846;--accent:#5CC7BF;
+    --g:#4CC38A;--gbg:#17382A;--y:#F2C230;--ybg:#3A3112;--r:#F0867E;--rbg:#40201E;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1B1A;--surface:#152928;--ink:#E7F1EF;--muted:#A9C0BD;--line:#2D4846;--accent:#5CC7BF;
+  --g:#4CC38A;--gbg:#17382A;--y:#F2C230;--ybg:#3A3112;--r:#F0867E;--rbg:#40201E;color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 "Atkinson Hyperlegible",system-ui,"Segoe UI",Arial,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2rem 1.1rem 3rem}
+h1{font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.12;margin:0 0 .6rem;font-weight:700;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0 0 1.6rem;max-width:38rem}
+fieldset{border:0;margin:0 0 1rem;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem 1rem .9rem}
+legend{float:left;width:100%;padding:0;font-weight:700;font-size:1.08rem;margin-bottom:.1rem}
+.hint{clear:both;margin:0 0 .75rem;color:var(--muted);font-size:.96rem}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:3rem;padding:.4rem .5rem;border:2px solid var(--line);border-radius:10px;text-align:center;font-size:.95rem;line-height:1.2;background:var(--surface)}
+.opt input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.opt input:checked+span{font-weight:700}
+.opt[data-l="g"] input:checked+span{background:var(--gbg);border-color:var(--g)}
+.opt[data-l="y"] input:checked+span{background:var(--ybg);border-color:var(--y)}
+.opt[data-l="r"] input:checked+span{background:var(--rbg);border-color:var(--r)}
+.dot{width:.8rem;height:.8rem;border-radius:50%;flex:none}
+[data-l="g"] .dot{background:var(--g)}
+[data-l="y"] .dot{background:var(--y);border-radius:2px;transform:rotate(45deg)}
+[data-l="r"] .dot{background:var(--r);border-radius:0}
+.tally{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin:1.4rem 0 1.6rem;padding:.8rem 1rem;border-left:4px solid var(--accent);background:var(--surface);border-radius:0 10px 10px 0}
+.tally b{font-size:1.25rem}
+h2{font-size:1.3rem;margin:1.8rem 0 .3rem}
+label.f{display:block;font-weight:700;margin:1rem 0 .3rem}
+input[type=text]{width:100%;font:inherit;padding:.7rem .8rem;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+textarea{width:100%;min-height:11rem;font:inherit;line-height:1.5;padding:.8rem;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);resize:vertical}
+input[type=text]:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button{font:700 1rem "Atkinson Hyperlegible",system-ui,sans-serif;min-height:3rem;padding:.6rem 1.3rem;margin-top:.7rem;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button{color:#06201E}}
+:root[data-theme="dark"] button{color:#06201E}
+#msg{margin:.6rem 0 0;min-height:1.5rem;color:var(--muted)}
+.priv{margin-top:2rem;color:var(--muted);font-size:.93rem}
+@media (max-width:30rem){.opts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.opt span{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<main>
+  <h1>¿Desde dónde empiezas?</h1>
+  <p class="lead">En cada área de la competencia digital docente, elige el color que mejor te describe hoy. No es una prueba: sirve para que tu tutora ajuste los apoyos desde el primer día. Al final obtendrás un texto listo para el Foro de presentación.</p>
+
+  <form id="f" onsubmit="return false">
+    <div id="areas"></div>
+
+    <div class="tally" aria-live="polite">
+      <span><b id="ng">0</b> en verde</span>
+      <span><b id="ny">0</b> en amarillo</span>
+      <span><b id="nr">0</b> en rojo</span>
+    </div>
+
+    <h2>Tu presentación para el foro</h2>
+    <label class="f" for="exp">Lo que espero de este curso (opcional)</label>
+    <input type="text" id="exp" maxlength="200" placeholder="Por ejemplo: diseñar actividades que motiven más a mi alumnado">
+
+    <label class="f" for="out" style="margin-top:1.2rem">Texto generado</label>
+    <textarea id="out" readonly></textarea>
+    <button type="button" id="copy">Copiar texto</button>
+    <p id="msg" role="status"></p>
+  </form>
+
+  <p class="priv">Esta página no guarda ni envía lo que eliges. Solo se publica lo que tú pegues en el foro.</p>
+</main>
+
+<script>
+(function(){
+  var areas=[
+    ["Compromiso profesional","Comunicarme con el alumnado, colaborar con otros docentes y seguir formándome.","compromiso profesional"],
+    ["Contenidos digitales","Buscar, crear y gestionar recursos respetando licencias y autoría.","contenidos digitales"],
+    ["Enseñanza y aprendizaje","Planificar y aplicar tecnologías en la docencia y la orientación.","enseñanza y aprendizaje"],
+    ["Evaluación y retroalimentación","Recoger evidencias y ofrecer devoluciones útiles.","evaluación y retroalimentación"],
+    ["Empoderamiento del alumnado","Accesibilidad, inclusión y participación activa.","empoderamiento del alumnado"],
+    ["Competencia digital del alumnado","Ayudarles a buscar información, comunicarse y resolver problemas.","competencia digital del alumnado"]
+  ];
+  var levels=[["g","Lo domino"],["y","Quiero mejorarlo"],["r","Me genera inseguridad"]];
+  var box=document.getElementById("areas");
+  areas.forEach(function(a,i){
+    var fs=document.createElement("fieldset");
+    var h='<legend>'+a[0]+'</legend><p class="hint">'+a[1]+'</p><div class="opts">';
+    levels.forEach(function(l){
+      h+='<label class="opt" data-l="'+l[0]+'"><input type="radio" name="a'+i+'" value="'+l[0]+'"><span><i class="dot"></i>'+l[1]+'</span></label>';
+    });
+    fs.innerHTML=h+'</div>';
+    box.appendChild(fs);
+  });
+
+  var out=document.getElementById("out"),exp=document.getElementById("exp"),msg=document.getElementById("msg");
+  var head={g:"🟢 Lo domino: ",y:"🟡 Quiero mejorar: ",r:"🔴 Me genera inseguridad: "};
+
+  function build(){
+    var by={g:[],y:[],r:[]};
+    areas.forEach(function(a,i){
+      var c=document.querySelector('input[name="a'+i+'"]:checked');
+      if(c){by[c.value].push(a[2]);}
+    });
+    ["g","y","r"].forEach(function(k){document.getElementById("n"+k).textContent=by[k].length;});
+    var total=by.g.length+by.y.length+by.r.length;
+    if(!total && !exp.value.trim()){
+      out.value="Elige un color en cada área y aquí aparecerá tu presentación.";
+      return;
+    }
+    var t="Mi semáforo de partida\n";
+    ["g","y","r"].forEach(function(k){
+      if(by[k].length){t+=head[k]+by[k].join(", ")+".\n";}
+    });
+    if(exp.value.trim()){t+="Lo que espero del curso: "+exp.value.trim()+"\n";}
+    out.value=t.trim();
+  }
+
+  document.getElementById("f").addEventListener("change",build);
+  exp.addEventListener("input",build);
+
+  document.getElementById("copy").addEventListener("click",function(){
+    var text=out.value;
+    function ok(){msg.textContent="Copiado. Ya puedes pegarlo en el Foro de presentación.";}
+    function fallback(){
+      try{out.focus();out.select();if(document.execCommand("copy")){ok();return;}}catch(e){}
+      msg.textContent="No se pudo copiar automáticamente. Selecciona el texto y cópialo con Ctrl+C.";
+    }
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(ok,fallback);
+      }else{fallback();}
+    }catch(e){fallback();}
+  });
+
+  build();
+})();
+</script>
+</body>
